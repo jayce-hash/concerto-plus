@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Concerto+</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;700&family=Lora:wght@400;600&display=swap" rel="stylesheet">
+  <link href="./style.css" rel="stylesheet" />
+</head>
+<body>
+  <div class="bg-stars"></div>
+  <div class="music-notes" aria-hidden="true"></div>
+
+  <!-- Welcome Screen -->
+  <section id="screen-welcome" class="screen active">
+    <div class="container">
+      <header class="hero">
+        <h1 class="headline">PLAN YOUR NIGHT WITH <span class="brand">CONCERTO+</span></h1>
+        <p class="subhead">We’ll craft a premium, AI‑curated itinerary for your show — from the concert to the city.</p>
+        <button id="btn-start" class="btn btn-primary btn-xl">Start Planning</button>
+        <p class="disclaimer">No account needed. Takes about 60 seconds.</p>
+      </header>
+    </div>
+  </section>
+
+  <!-- Multi-Step Form -->
+  <section id="screen-form" class="screen">
+    <div class="container narrow">
+      <div class="progress"><div id="progress-bar" class="progress-bar"></div></div>
+      <div id="step-wrapper" class="card step-card"></div>
+      <div class="nav sticky-actions">
+        <button id="btn-prev" class="btn btn-ghost" disabled>Back</button>
+        <button id="btn-next" class="btn btn-primary">Next</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Loading -->
+  <section id="screen-loading" class="screen">
+    <div class="container">
+      <div class="loader">
+        <div class="dots"><span></span><span></span><span></span></div>
+      </div>
+      <p class="loading-text" id="loading-line">We’re putting your night together…</p>
+    </div>
+  </section>
+
+  <!-- Results -->
+  <section id="screen-results" class="screen">
+    <div class="container wide">
+      <header class="results-header">
+        <div>
+          <h2>Your Night Out</h2>
+          <p class="muted" id="results-context"></p>
+        </div>
+        <div class="results-actions">
+          <button id="btn-share" class="btn btn-ghost">Share Link</button>
+          <button id="btn-pdf" class="btn btn-ghost">Save as PDF</button>
+          <button id="btn-refine" class="btn btn-ghost">Refine</button>
+          <button id="btn-edit" class="btn btn-ghost">Edit Answers</button>
+          <button id="btn-new" class="btn btn-ghost">Start Over</button>
+        </div>
+      </header>
+
+      <div id="itinerary" class="grid"></div>
+    </div>
+  </section>
+
+  <!-- Refine Drawer / Bottom Sheet -->
+  <aside id="refine-drawer" class="drawer">
+    <div class="drawer-handle" id="drawer-close" aria-label="Close">✕</div>
+    <h3 class="drawer-title">Refine Your Plan</h3>
+    <div class="drawer-body">
+      <div class="form-grid">
+        <div>
+          <label>Budget</label>
+          <select id="refine-budget">
+            <option value="">Any</option>
+            <option>$</option><option>$$</option><option>$$$</option>
+          </select>
+        </div>
+        <div>
+          <label>Cuisine</label>
+          <input id="refine-food" type="text" placeholder="e.g., tacos, sushi, vegan">
+        </div>
+        <div>
+          <label>Drinks</label>
+          <select id="refine-drink">
+            <option value="">Any</option>
+            <option>Cocktails</option><option>Wine</option><option>Beer</option><option>Mocktails</option>
+          </select>
+        </div>
+        <div>
+          <label>Distance Limit</label>
+          <select id="refine-distance">
+            <option value="999">Any</option>
+            <option value="0.5">≤ 0.5 mi</option>
+            <option value="1">≤ 1 mi</option>
+            <option value="2">≤ 2 mi</option>
+            <option value="5">≤ 5 mi</option>
+          </select>
+        </div>
+        <div>
+          <label><input type="checkbox" id="refine-crowd"/> Avoid busiest spots</label>
+        </div>
+      </div>
+      <button id="btn-apply-refine" class="btn btn-primary btn-full">Apply</button>
+    </div>
+  </aside>
+
+  <!-- Concerts Modal -->
+  <div id="concerts-modal" class="modal hidden" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3>Browse Concerts</h3>
+        <button id="concerts-close" class="btn btn-ghost">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-grid two">
+          <div>
+            <label>City</label>
+            <input id="concerts-city" type="text" placeholder="e.g., Inglewood, CA"/>
+          </div>
+          <div>
+            <label>Date (MM-DD-YYYY)</label>
+            <input id="concerts-date" type="text" placeholder="MM-DD-YYYY"/>
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button id="concerts-search" class="btn btn-primary">Search</button>
+        </div>
+        <div id="concerts-results" class="list"></div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer no-print">
+    <div class="container">
+      <p class="tiny">© Concerto. “From the concert, to the city.”</p>
+    </div>
+  </footer>
+
+  <script src="./app.js"></script>
+</body>
+</html>
